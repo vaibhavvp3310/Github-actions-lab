@@ -7,13 +7,13 @@ def _make_request(description):
          'CONTENT_TYPE': 'application/json'} 
   body = json.dumps({'description': description}).encode() 
   handler = type('T', (app.Handler,),
-                 {'rfile': io.BytesIO(body), 
-                  'wfile': io.BytesIO(), 
-                  'requestline': 'POST / HTTP/1.1', 
-                  'client_address': ('127.0.0.1', 0), 
-                  'server': types.SimpleNamespace(server_address=('', 8080)), 
-                  'headers': {'Content-Length': str(len(body))}, 
-                  'log_message': lambda *a, **k: None})
+        {'rfile': io.BytesIO(body), 
+        'wfile': io.BytesIO(), 
+        'requestline': 'POST / HTTP/1.1', 
+        'client_address': ('127.0.0.1', 0), 
+        'server': types.SimpleNamespace(server_address=('', 8080)), 
+        'headers': {'Content-Length': str(len(body))}, 
+        'log_message': lambda *a, **k: None})
   handler.do_POST(handler) 
   handler.wfile.seek(0) 
   return json.loads(handler.wfile.read())
