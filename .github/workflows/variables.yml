@@ -9,4 +9,7 @@ jobs:
   environment-variable:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "application name $APP_NAME"
+      - env:
+          APP_NAME: java-app
+        run: echo "application name is $APP_NAME"
+      
