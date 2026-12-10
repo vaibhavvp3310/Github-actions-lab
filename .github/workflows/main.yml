@@ -5,7 +5,8 @@ on:
     branches: [main]
   push: 
     branches: [main]
-    paths: "*.py"
+    paths: 
+      - '*.py'
     
     
 jobs: 
