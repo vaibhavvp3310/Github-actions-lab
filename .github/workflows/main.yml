@@ -22,4 +22,14 @@ jobs:
         
       - name: Run tests 
         run: python -m pytest tests/ -v
+
+      - name: debugging
+       run: |
+         echo "current directory is :"
+         pwd
+         echo "Files here:"
+         ls -la
+         echo "python version:"
+         python --version
+         
       
