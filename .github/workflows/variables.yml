@@ -9,4 +9,4 @@ jobs:
   environment-variable:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "application name $APP__NAME"
+      - run: echo "application name $APP_NAME"
