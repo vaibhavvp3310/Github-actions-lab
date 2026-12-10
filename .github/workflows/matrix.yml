@@ -17,5 +17,5 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: 'pip'
 
-      - name: install dependencies
-        run: pip install pytest
+      - name: print hello
+        run: echo "hello from ${{ matrix.python-version }}"
