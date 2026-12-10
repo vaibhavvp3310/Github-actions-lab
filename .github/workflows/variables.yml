@@ -1,0 +1,12 @@
+name: variable practice
+
+on: workflow_dispatch
+
+env:
+  APP_NAME: python-app
+
+jobs:
+  environment-variable:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "application name "$APP__NAME""
