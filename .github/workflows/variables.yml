@@ -11,5 +11,8 @@ jobs:
     steps:
       - env:
           APP_NAME: java-app
-        run: echo "application name is $APP_NAME"
+        run: |
+          echo "application name is $APP_NAME"
+          echo "API is ${{ vars.API }}"
+          echo "API token is ${{ secrets.API_TOKEN }}"
       
