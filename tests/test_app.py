@@ -3,20 +3,20 @@ from http.server import BaseHTTPRequestHandler
 
 def _make_request(description):
     app = importlib.import_module('app')
-    env = {'REQUEST_METHOD': 'POST',
-           'CONTENT_TYPE': 'application/json'}
     body = json.dumps({'description': description}).encode()
     handler = type('T', (app.Handler,),
         {'rfile': io.BytesIO(body),
          'wfile': io.BytesIO(),
          'requestline': 'POST / HTTP/1.1',
+         'request_version': 'HTTP/1.1',          # ← ADD THIS
          'client_address': ('127.0.0.1', 0),
          'server': types.SimpleNamespace(server_address=('', 8080)),
          'headers': {'Content-Length': str(len(body))},
          'log_message': lambda *a, **k: None})
-    handler.do_POST(handler)
-    handler.wfile.seek(0)
-    return json.loads(handler.wfile.read())
+    h = handler.__new__(handler)                  # ← CHANGE THIS
+    h.do_POST()                                   # ← AND THIS
+    h.wfile.seek(0)
+    return json.loads(h.wfile.read())
 
 def test_outage():  assert _make_request('site is down')['priority'] == 'P1'
 def test_slow():    assert _make_request('page is slow')['priority'] == 'P2'
