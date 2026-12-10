@@ -8,15 +8,16 @@ def _make_request(description):
         {'rfile': io.BytesIO(body),
          'wfile': io.BytesIO(),
          'requestline': 'POST / HTTP/1.1',
-         'request_version': 'HTTP/1.1',          # ← ADD THIS
+         'request_version': 'HTTP/1.1',
          'client_address': ('127.0.0.1', 0),
          'server': types.SimpleNamespace(server_address=('', 8080)),
          'headers': {'Content-Length': str(len(body))},
          'log_message': lambda *a, **k: None})
-    h = handler.__new__(handler)                  # ← CHANGE THIS
-    h.do_POST()                                   # ← AND THIS
+    h = handler.__new__(handler)
+    h.do_POST()
     h.wfile.seek(0)
-    return json.loads(h.wfile.read())
+    raw = h.wfile.read().split(b'\r\n\r\n', 1)[1]
+    return json.loads(raw)
 
 def test_outage():  assert _make_request('site is down')['priority'] == 'P1'
 def test_slow():    assert _make_request('page is slow')['priority'] == 'P2'
