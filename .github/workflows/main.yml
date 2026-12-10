@@ -3,9 +3,11 @@ name: CI
 on: 
   pull_request: 
     branches: [main] 
-    paths: *.py
+    paths: [*.py]
   push: 
+    paths: [*.py]
     branches: [main]
+    
     
 jobs: 
   test: 
