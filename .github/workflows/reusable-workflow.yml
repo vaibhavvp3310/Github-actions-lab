@@ -14,6 +14,8 @@ jobs:
     steps:
       - name: setup python
         uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
 
       - run: echo "Hello from reusable workflow"
 
