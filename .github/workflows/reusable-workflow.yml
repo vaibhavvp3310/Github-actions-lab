@@ -1,0 +1,19 @@
+name: reusable-workflow
+
+on: 
+  workflow_call:
+    inputs:
+      python-version: 
+        required: true
+        type: string
+
+jobs:
+  setup-python:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: setup python
+        uses: actions/setup-python@v5
+
+      - run: echo "Hello from reusable workflow"
+
