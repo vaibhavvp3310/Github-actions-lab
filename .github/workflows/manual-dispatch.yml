@@ -1,0 +1,22 @@
+# .github/workflows/manual-dispatch.yml
+name: Manual Dispatch with Inputs
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Which environment to target'
+        required: true
+        type: choice
+        options:
+          - dev
+          - staging
+          - prod
+        default: dev
+
+jobs:
+  echo-environment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show selected environment
+        run: echo "Deploying to the ${{ inputs.environment }} environment"
